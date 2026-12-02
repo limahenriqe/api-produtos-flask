@@ -1,0 +1,23 @@
+apiVersion: networking.k8s.io/v1
+
+kind: Ingress
+
+metadata:
+  name: api-produtos-ingress
+
+spec:
+  ingressClassName: nginx
+
+  rules:
+    - host: produtos.local
+
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+
+            backend:
+              service:
+                name: produtos-api-api-produtos
+                port:
+                  number: 5000
